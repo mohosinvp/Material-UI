@@ -1,0 +1,84 @@
+ 
+ 
+   import React from 'react'
+   import { useState } from 'react';
+   import {Button,Box, Paper, Typography }from '@mui/material';
+     import Radio from '@mui/material/Radio';
+import RadioGroup from '@mui/material/RadioGroup';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
+import Card from '@mui/material/Card';
+import CardActions from '@mui/material/CardActions';
+import CardContent from '@mui/material/CardContent';
+import { red } from '@mui/material/colors';
+ import TextField from '@mui/material/TextField';
+import Autocomplete from '@mui/material/Autocomplete';
+ 
+
+
+ 
+export default function Muione() {
+const[choice,setchoice]=useState ()
+     return (
+       <div> 
+
+<Box>
+<Autocomplete
+options={Films}
+sx={{width:400}}
+renderInput={(params)=><TextField {...params} label='films' /> }
+/> 
+<Autocomplete
+options={Films}
+sx={{width:300}}
+ renderInput={(params) => <TextField {...params} label="films" />}
+/> 
+ 
+</Box>
+
+
+<Box> 
+<Card sx={{width:300,height:300,m:3}} elevation={2}>
+
+<CardContent>
+
+<Typography variant="subtitle1" color="initial">ty</Typography>
+
+</CardContent>
+</Card>
+
+
+</Box>
+
+   <RadioGroup
+   value={choice}
+   onChange={(e)=>setchoice(e.target.value)}
+   >
+      
+<FormControlLabel  value='female' label='female' control={<Radio/>}/> 
+<FormControlLabel value="male" control={<Radio />} label="Male" />
+        <FormControlLabel value="other" control={<Radio />} label="Other" />
+   </RadioGroup>
+   selcted:{choice}
+
+   <Box sx={{width:400,height:300,bgcolor:red[400],m:3}}>
+
+ <Paper elevation={4}>
+ type
+
+ </Paper>
+
+   </Box>
+       </div>
+     )
+   }
+  
+   const Films = [
+  { label: 'The Shawshank Redemption', year: 1994 },
+  { label: 'The Godfather', year: 1972 },
+  { label: 'The Godfather: Part II', year: 1974 },
+  { label: 'The Dark Knight', year: 2008 },
+  { label: '12 Angry Men', year: 1957 },
+  { label: "Schindler's List", year: 1993 },
+  { label: 'Pulp Fiction', year: 1994 }]
